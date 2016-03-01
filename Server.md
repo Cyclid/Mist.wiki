@@ -2,9 +2,9 @@ The Mist server listens on port 18800 and waits for a msgpack-rpc request from a
 
 ## Create
 
-* name: The name of the container to create.
-* distro: The distribution to use.
-* release: The distribution version to use.
+* name : *Optional* : The name of the container to create.
+* distro : *Optional* : The distribution to use.
+* release : *Optional* : The distribution version to use.
 
 All of the arguments are optional. If no name is supplied, the Mist server will create a unique name based on a simple sequence. If no distro and/or release are supplied, the server will used the configured defaults.
 
@@ -12,6 +12,6 @@ The Mist server attempts to use a "fast clone" method, where new containers are 
 
 ## Destroy
 
-* name: The name of the container to destroy
+* name : *Required* : The name of the container to destroy
 
 Stops & destroys the container; the "template" container that was used to create the working container is left intact.
