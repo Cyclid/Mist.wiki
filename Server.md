@@ -1,3 +1,5 @@
+**This page is almost entirely out of date***
+
 The Mist server listens on port 18800 and waits for a msgpack-rpc request from a client. The only RPC calls it understands are "create" and "destroy".
 
 ## Create
