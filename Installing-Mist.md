@@ -46,7 +46,7 @@ Instructions go here.
           :google_client_email: <GCE client email>
           :google_json_key_location: /etc/mist/<GCE json key file>
 
-    Replace the placeholders above with the relevant information for your GCE project that you wish to use. You should place your GCE authentication key file (which is provided by Google and contains your projects private key information) in the `/etc/mist/` directory.
+    Replace the placeholders above with the relevant information for your GCE project that you wish to use. You should place your GCE authentication key file (which is provided by Google and contains your projects private key information) in the `/etc/mist/` directory. See the [Fog Google](https://github.com/fog/fog-google) driver for more information on how to configure Fog for use with GCE.
 3.  Copy the SSH public key that you created earlier to the `/etc/mist/` directory.
 4.  Add the build host startup scripts:
 
