@@ -35,3 +35,32 @@ The name of the script should match the OS or distribution that it's intended fo
 Example scripts can be found in [the Mist Github repository](https://github.com/Liqwyd/Mist/tree/master/scripts).
 
 # Examples
+
+Client with one server of 6 workers
+```
+client:
+  servers:
+    - mist-server:18800
+    - mist-server:18801
+    - mist-server:18802
+    - mist-server:18803
+    - mist-server:18804
+    - mist-server:18805
+  ssh_private_key: '/etc/mist/id_rsa_build'
+```
+Simple server configuration, with the instance basename of "buildhost"
+```
+server:
+  ssh_public_key: '/etc/mist/id_rsa_build.pub'
+  instance_name: 'buildhost'
+```
+A server which creates instances in the GCE zone "europe-west1-b" and the network "builders", with the basename of "buildhost" and a user named "build"
+```
+server:
+  username: 'build'
+  ssh_public_key: '/etc/mist/id_rsa_build.pub'
+  network: 'builders'
+  zone: 'europe-west1-b'
+  instance_name: 'buildhost'
+  use_public_ip: true
+```
