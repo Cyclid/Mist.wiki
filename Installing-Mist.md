@@ -4,7 +4,7 @@
 *  Ruby 2.x. Cyclid has been developed against Ruby 2.3 but any 2.x version should work. If you use Ubuntu you might want to to consider installing Ruby 2.3 from the [Brightbox RubyNG PPA](https://www.brightbox.com/docs/ruby/ubuntu/).
 *  An SSH keypair that can be used with build hosts. The private key will need to be made available to every client that wishes to log in to a build host, so it's best if you create a dedicated key pair specifically for use with Mist:
 
-       $ ssh-keygen -t rsa -f id_rsa_build
+        $ ssh-keygen -t rsa -f id_rsa_build
 
    This will create `id_rsa_build` and `id_rsa_build.pub` which you will use later with the Mist server & client.
 
@@ -35,7 +35,6 @@ Instructions go here.
         server:
           username: 'build'
           ssh_public_key: '/etc/mist/id_rsa_build.pub'
-          ssh_private_key: '/etc/mist/id_rsa_build'
           instance_name: 'buildhost'
 
 2.  Mist uses the Fog-Google driver, which requires a Fog configuration file:
@@ -78,7 +77,7 @@ These instructions assume you are installing Mist on an Ubuntu 14.04 machine, wi
         $ sudo vim /etc/mist/config
 
         client:
-          ssh_private_key: /etc/mist/id_rsa_build
+          ssh_private_key: '/etc/mist/id_rsa_build'
           servers:
             - server.example.com:18800
             - server.example.com:18801
