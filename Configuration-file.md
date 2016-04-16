@@ -7,7 +7,7 @@ The default Mist configuration file is `/etc/mist/config`. The configuration fil
 * *default_distro*: The distribution to use when creating a new instance if the client does not specify once. The default value is "ubuntu".
 * *default_release*: The distribution version to use when creating a new instance if the client does not specify once. The default value is "trusty".
 * *username*: The name of the user to create by default on new instances. The SSH public key will be installed for the user. The default value is "mist".
-* *ssh_public_key*: SSH public key to install for the user on new instances. Client can use the matching private key to log in.
+* *ssh_public_key*: SSH public key to install for the user on new instances. Clients can use the matching private key to log in.
 * *instance_name*: The base name to use for new instances.  The default value is "mist".
 * *startup_scripts*: Path to the pre-configuration scripts that are run when a new instance is created. See the section "Startup Scripts" below for more information.
 
@@ -25,5 +25,13 @@ The default Mist configuration file is `/etc/mist/config`. The configuration fil
 * *servers*: A list of servers which the client can use. The client will choose one of the servers from the list, randomly. Normally a server will run multiple workers, with each worker on it's own TCP port, so you may list the same Mist server multiple times, with different port numbers I.e. each worker is listed as a seperate "server".
 
 # Startup Scripts
+
+When Mist creates a new instance it is normally useful to run a startup or pre-configuration script on first boot. Scripts will differ between operating systems, distributions, version and whether the instance is on GCE or LXC.
+
+The Mist server will look for startup scripts that match the instance type (LXC or GCE) by looking under the startup scripts directory. Assuming the default startup script path, then scripts for GCE instances will be found in `/etc/mist/startup-scripts/gce/` and scripts for LXC instances will be found in `/etc/mist/startup-scripts/gce/`.
+
+The name of the script should match the OS or distribution that it's intended for E.g. the startup script for Ubuntu instances on GCE is `/etc/mist/startup-scripts/gce/ubuntu`, the script for Fedora instances is `/etc/mist/startup-scripts/gce/fedora` etc.
+
+Example scripts can be found in [the Mist Github repository](https://github.com/Liqwyd/Mist/tree/master/scripts).
 
 # Examples
